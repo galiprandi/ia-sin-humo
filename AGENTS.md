@@ -16,7 +16,7 @@ Producir episodios de **IA SIN HUMO** manteniendo una línea editorial consisten
 
 ## Después de producir un episodio
 
-1. Crear la carpeta `episodios/<año>/<NNN-AAAA-MM-DD>/` con `metadata.md`, `guion.md`, `resumen.md` y `episodio.mp3`.
+1. Crear la carpeta `episodios/<año>/<NNN-AAAA-MM-DD>/` con `metadata.md`, `guion.md`, `resumen.md`, `episodio.mp3` y `post-linkedin.md`.
 2. Numeración correlativa: NNN es el episodio anterior + 1.
 3. Commitear con mensaje en español: `Episodio NNN: <título corto>`.
 
