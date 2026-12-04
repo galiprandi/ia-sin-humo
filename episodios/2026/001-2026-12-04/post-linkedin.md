@@ -19,7 +19,7 @@ En este episodio:
 
 🛒 Los agentes Dots de OpenAI llegan al plan Plus y arranca la guerra del comercio con agentes
 
-Escuchalo acá: https://open.spotify.com/show/5KKem9LY9y66OReUcxaLxQ
+🎧 Escuchalo en Spotify: https://open.spotify.com/show/5KKem9LY9y66OReUcxaLxQ
 
 ---
 
@@ -28,5 +28,5 @@ Escuchalo acá: https://open.spotify.com/show/5KKem9LY9y66OReUcxaLxQ
 - Arranca con "Nuevo episodio de IA SIN HUMO" y el micrófono 🎙️, el emoji del logo.
 - Las noticias van listadas solo con sus títulos cortos, un emoji temático por noticia.
 - Dos renglones en blanco entre cada noticia (estilo del autor en LinkedIn).
-- Cierre fijo: "Escuchalo acá:" + enlace al programa.
+- Cierre fijo: "🎧 Escuchalo en Spotify:" + enlace al programa.
 - El post apunta al episodio, no al lanzamiento del podcast. No mencionar el repo.
