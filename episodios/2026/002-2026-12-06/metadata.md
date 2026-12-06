@@ -6,6 +6,7 @@
 - **Formato:** audio MP3 96 kbps, -16 LUFS
 - **Voz:** Kore (gemini-3.8-flash-tts)
 - **Costo de producción:** u$s 0 (nivel gratuito)
+- **Enlace del episodio:** https://open.spotify.com/episode/3Do4h950QQi4KaTcCuxTNr
 - **Enlace del programa:** https://open.spotify.com/show/5KKem9LY9y66OReUcxaLxQ
 
 ## Descripción publicada
