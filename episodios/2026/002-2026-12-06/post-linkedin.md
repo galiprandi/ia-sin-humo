@@ -1,6 +1,6 @@
 # Post de LinkedIn del episodio 002
 
-Draft para validación de Germán. NO publicar sin OK.
+Validado por Germán el 2026-12-07. Publicado en LinkedIn y en X.
 
 ---
 
