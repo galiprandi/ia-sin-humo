@@ -91,17 +91,38 @@ mkdirSync(resolve(outDir), { recursive: true });
 
 const key = loadKey();
 const text = readFileSync(script, 'utf8');
-const chunks = splitChunks(text);
-console.log(`${text.length} chars → ${chunks.length} bloques`);
+
+// Preferencia (feedback Germán 2026-12-08): una sola llamada TTS con el
+// guion entero — voz uniforme, sin drift entre bloques. Verificado que el
+// free tier acepta ~13.500 chars (ep003, 114s). Fallback a bloques ~4800
+// si la llamada única falla.
+let single = null;
+try {
+  const t0 = Date.now();
+  const wav = await synth(key, text);
+  single = join(outDir, 'chunk-01.wav');
+  writeFileSync(single, wav);
+  console.log(`${text.length} chars → 1 llamada (${((Date.now() - t0) / 1000).toFixed(0)}s, ${(wav.length / 1024).toFixed(0)} KB)`);
+} catch (e) {
+  console.log(`single-shot falló (${e.message.slice(0, 120)}) → modo bloques`);
+}
 
 const list = [];
-for (let i = 0; i < chunks.length; i++) {
-  const f = join(outDir, `chunk-${String(i + 1).padStart(2, '0')}.wav`);
-  const t0 = Date.now();
-  const wav = await synth(key, chunks[i]);
-  writeFileSync(f, wav);
-  list.push(f);
-  console.log(`  ${i + 1}/${chunks.length}: ${chunks[i].length} chars → ${(wav.length / 1024).toFixed(0)} KB en ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+if (single) {
+  list.push(single);
+} else {
+  const chunks = splitChunks(text);
+  console.log(`${text.length} chars → ${chunks.length} bloques`);
+  for (let i = 0; i < chunks.length; i++) {
+    const f = join(outDir, `chunk-${String(i + 1).padStart(2, '0')}.wav`);
+    if (!existsSync(f)) {
+      const t0 = Date.now();
+      const wav = await synth(key, chunks[i]);
+      writeFileSync(f, wav);
+      console.log(`  ${i + 1}/${chunks.length}: ${chunks[i].length} chars → ${(wav.length / 1024).toFixed(0)} KB en ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+    }
+    list.push(f);
+  }
 }
 writeFileSync(join(outDir, 'chunks.txt'), list.map(f => `file '${resolve(f)}'`).join('\n') + '\n');
 console.log('Listo. Concatenar: ffmpeg -f concat -safe 0 -i chunks.txt ...');
