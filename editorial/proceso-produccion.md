@@ -18,7 +18,7 @@ Buscar las noticias de IA de las últimas 48 a 72 horas en fuentes curadas en es
 - Voz: **Kore**, modelo `gemini-3.8-flash-tts` de Google.
 - La instrucción de estilo va en el campo de anotaciones de metadata de voz, nunca dentro del texto (si va en el texto, el modelo la lee en voz alta).
 - Estilo: "español rioplatense, acento argentino, tono cálido y conversacional de podcast de noticias, ritmo natural, pausas breves, buena dicción".
-- El texto se parte en bloques de unos 4.800 caracteres cortados en límites de párrafo. Cada bloque tarda unos 40 segundos en generarse.
+- Límite de la API: unos 13.500 caracteres por pedido. Regla: intentar el guion entero en una sola llamada (voz uniforme); si supera el tope o la llamada falla, partir en bloques de unos 12.000 caracteres cortando SIEMPRE en límites de párrafo (u oración si un párrafo solo excede el tope): el corte cae donde el habla haría una pausa natural, nunca a mitad de frase.
 - Configuración exacta en `recursos/configuracion-voz.md`.
 
 ## 4. Masterización

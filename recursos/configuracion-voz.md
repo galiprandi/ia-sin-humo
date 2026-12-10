@@ -36,7 +36,7 @@ La respuesta trae el audio en base64 en `steps[0].content[0].data`, mime `audio/
 
 - La instrucción de estilo va en `annotations`. En el texto se lee en voz alta.
 - `language_code` no se acepta en este endpoint (error 400). El acento se pide solo por la anotación.
-- Bloques de hasta unos 5.500 caracteres por pedido. Un episodio completo lleva 3 pedidos y unos 2 minutos totales.
+- Tope verificado: unos 13.500 caracteres por pedido (ep003 salió en una sola llamada, 114 s). Si el guion excede, bloques de unos 12.000 cortados en límites de párrafo.
 - Medición propia: 25 tokens de audio por segundo de audio.
 
 ## Costo

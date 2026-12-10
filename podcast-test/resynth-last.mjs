@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { homedir } from 'node:os';
 
-const CHUNK = 4800;
+const CHUNK = 12000;
 const STYLE = 'español rioplatense, acento argentino, tono cálido y conversacional de podcast de noticias, ritmo natural, pausas breves, buena dicción';
 const MODEL = 'gemini-3.8-flash-tts';
 const VOICE = 'Kore';
@@ -95,7 +95,7 @@ const text = readFileSync(script, 'utf8');
 // Preferencia (feedback Germán 2026-12-08): una sola llamada TTS con el
 // guion entero — voz uniforme, sin drift entre bloques. Verificado que el
 // free tier acepta ~13.500 chars (ep003, 114s). Fallback a bloques ~4800
-// si la llamada única falla.
+// si la llamada única falla. Cortar siempre en límite de párrafo (o oración si un párrafo solo excede): nunca a mitad de frase, el corte debe caer donde el habla haría una pausa natural.
 let single = null;
 try {
   const t0 = Date.now();
