@@ -94,7 +94,7 @@ const text = readFileSync(script, 'utf8');
 
 // Preferencia (feedback Germán 2026-12-08): una sola llamada TTS con el
 // guion entero — voz uniforme, sin drift entre bloques. Verificado que el
-// free tier acepta ~13.500 chars (ep003, 114s). Fallback a bloques ~4800
+// free tier acepta ~13.500 chars (ep003, 114s). Fallback a bloques ~12.000
 // si la llamada única falla. Cortar siempre en límite de párrafo (o oración si un párrafo solo excede): nunca a mitad de frase, el corte debe caer donde el habla haría una pausa natural.
 let single = null;
 try {
