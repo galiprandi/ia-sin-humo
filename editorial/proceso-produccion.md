@@ -37,3 +37,13 @@ Buscar las noticias de IA de las últimas 48 a 72 horas en fuentes curadas en es
 ## 6. Registro
 
 Crear la carpeta del episodio en `episodios/` con guion, metadata y resumen, y commitear. Ver `AGENTS.md`.
+
+## 3b. Verificación del audio (obligatoria desde 2026-12-11)
+
+Incidente ep004: la toma única de ~13.300 caracteres alucinó dos veces seguidas — en una improvisó un cierre de episodio al 25% del audio ("hasta acá llegamos, mañana volvemos") y siguió; en otra repitió la agenda completa en el medio de la primera noticia. El texto del guion estaba bien: la alucinación es del modelo TTS con inputs largos.
+
+Reglas nuevas:
+
+- Sintetizar en bloques por noticia (intro+agenda, una por noticia, cierre), cortando en límites de párrafo. Bloques de 1.000-4.000 caracteres no alucinaron; 13.000 en una llamada sí, dos de dos veces.
+- Antes de publicar, transcribir el máster completo (media2text, provider gemini) y comparar contra el guion: similarity ratio >= 0.97 y cero bloques insertados. Si falla, re-sintetizar el bloque afectado, no todo.
+- Si el ritmo sale más rápido que lo habitual (>10%), corregir con `atempo` en el master, no re-sintetizar.
