@@ -14,4 +14,4 @@ Mención: Anthropic negocia u$s17.000 millones de deuda para comprar chips de Nv
 
 Sin humo, como siempre: qué pasó, qué significa, qué queda por ver.
 
-🎧 https://creators.spotify.com/pod/show/5KKem9LY9y66OReUcxaLxQ/episode/32V1AGo93VAyQC3G2sqzhB
+🎧 https://open.spotify.com/episode/32V1AGo93VAyQC3G2sqzhB

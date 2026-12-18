@@ -10,4 +10,4 @@
 - Master: loudnorm -16 LUFS, MP3 96k
 - Noticias: 4 + mención final (Anthropic $17.000M de deuda para chips, ronda de OpenAI sin llenar)
 - Spotify episode ID: 32V1AGo93VAyQC3G2sqzhB
-- Link: https://creators.spotify.com/pod/show/5KKem9LY9y66OReUcxaLxQ/episode/32V1AGo93VAyQC3G2sqzhB
+- Link: https://open.spotify.com/episode/32V1AGo93VAyQC3G2sqzhB
