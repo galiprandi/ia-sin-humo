@@ -45,6 +45,7 @@ Incidente ep004: la toma única de ~13.300 caracteres alucinó dos veces seguida
 Reglas nuevas:
 
 - Sintetizar en bloques por noticia (intro+agenda, una por noticia, cierre), cortando en límites de párrafo. Bloques de 1.000-4.000 caracteres no alucinaron; 13.000 en una llamada sí, dos de dos veces.
+- Actualización 2026-12-22 (ep 007, feedback de Germán): cada corte entre bloques puede introducir un cambio de tono de la voz. Probar SIEMPRE la toma única primero (14.300 caracteres salieron bien en ep 007, 81 s) y verificarla con transcripción; si falla, usar la menor cantidad de bloques posible cortando solo en límites de noticia (nunca dentro de una noticia ni a mitad de párrafo).
 - Antes de publicar, transcribir el máster completo (media2text, provider gemini) y comparar contra el guion: similarity ratio >= 0.97 y cero bloques insertados. Si falla, re-sintetizar el bloque afectado, no todo.
 - Criterio de ruido aceptable en el diff (validado con ep004): números escritos en palabra en el guion vs dígitos en la transcripción ("diecisiete"/"17"), y nombres propios o extranjeros que el transcriptor escribe mal ("duo" por Duet, "misuri" por Missouri). Eso NO es error del audio.
 - Lo que sí invalida el máster: cualquier frase que no esté en el guion (cierres improvisados, agenda repetida, saltos de sección), aunque sean pocas palabras. La alucinación de ep004 agregaba contenido coherente y fluido — el oído distraído no lo detecta, el diff sí.
