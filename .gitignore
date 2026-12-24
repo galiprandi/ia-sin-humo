@@ -1,0 +1,4 @@
+
+# Datos locales del navegador (no del podcast)
+.browser-profile/
+agent-browser.json
