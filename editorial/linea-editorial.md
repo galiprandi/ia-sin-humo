@@ -29,6 +29,7 @@ IA SIN HUMO es un podcast de noticias de inteligencia artificial en español rio
 
 ## Estructura del episodio
 
+0. **Fechas especiales (2026-12-24, pedido de Germán):** en los episodios de Navidad (viernes 25/12/2026) y Año Nuevo (viernes 01/01/2027), arrancar con un breve mensaje de buenos deseos de Navidad / Año Nuevo, antes de la apertura estándar (fecha + "Esto es IA SIN HUMO, el episodio NN"). Que sea corto, cálido y en la voz del podcast, sin hype ni grandes frases de marketing.
 1. Apertura breve con fecha y anticipo del orden de las noticias.
 2. 3 o 4 noticias en orden de impacto, con desarrollo amplio.
 3. Mención rápida final opcional (una noticia menor que conecta todo).
